@@ -1,0 +1,26 @@
+{
+  "name": "@repova/shared",
+  "private": true,
+  "type": "module",
+  "version": "0.1.0",
+  "description": "Browser-safe shared constants and TypeScript contracts for Repova.",
+  "license": "MIT",
+  "author": "Rafi Zadanly",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "clean": "rm -rf dist"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3"
+  }
+}

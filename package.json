@@ -1,0 +1,75 @@
+{
+  "name": "repova",
+  "version": "0.1.0",
+  "description": "Production-ready full-stack TypeScript monorepo template powered by Turborepo, Next.js, Fastify, and Prisma.",
+  "private": true,
+  "license": "MIT",
+  "author": {
+    "name": "Rafi Zadanly",
+    "url": "https://github.com/rafi-zadanly"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/rafi-zadanly/repova.git"
+  },
+  "bugs": {
+    "url": "https://github.com/rafi-zadanly/repova/issues"
+  },
+  "homepage": "https://github.com/rafi-zadanly/repova#readme",
+  "keywords": [
+    "repova",
+    "monorepo",
+    "turborepo",
+    "nextjs",
+    "fastify",
+    "typescript",
+    "prisma",
+    "pnpm",
+    "starter",
+    "github-template",
+    "ai-friendly"
+  ],
+  "packageManager": "pnpm@10.30.3",
+  "prettier": "@repova/prettier-config",
+  "engines": {
+    "node": "^20.19.0 || ^22.12.0 || >=24.0.0",
+    "pnpm": ">=10.30.3"
+  },
+  "scripts": {
+    "dev": "turbo dev",
+    "build": "turbo build",
+    "lint": "turbo lint",
+    "typecheck": "turbo typecheck",
+    "test": "turbo test",
+    "test:integration": "TEST_DATABASE_URL=${TEST_DATABASE_URL:-postgresql://postgres@localhost:5432/repova_test?schema=public} pnpm --filter @repova/database test:integration",
+    "create:app": "turbo gen app --args",
+    "create:package": "turbo gen package --args",
+    "changeset": "changeset",
+    "version-packages": "changeset version",
+    "release": "changeset publish",
+    "db:generate": "pnpm --filter @repova/database prisma:generate",
+    "db:migrate:create": "pnpm --filter @repova/database prisma:migrate:create",
+    "db:migrate": "pnpm --filter @repova/database prisma:migrate",
+    "db:migrate:dev": "pnpm --filter @repova/database prisma:migrate",
+    "db:migrate:deploy": "pnpm --filter @repova/database prisma:deploy",
+    "db:migrate:status": "pnpm --filter @repova/database prisma:status",
+    "db:seed": "pnpm --filter @repova/database prisma:seed",
+    "db:test:reset": "DATABASE_URL=${TEST_DATABASE_URL:-postgresql://postgres@localhost:5432/repova_test?schema=public} pnpm --filter @repova/database prisma:reset",
+    "clean": "turbo clean && rm -rf node_modules",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "devDependencies": {
+    "@changesets/cli": "^2.31.1",
+    "@eslint/js": "^9.39.5",
+    "@repova/eslint-config": "workspace:*",
+    "@repova/prettier-config": "workspace:*",
+    "@repova/typescript-config": "workspace:*",
+    "@turbo/gen": "^2.10.7",
+    "eslint": "^9.39.5",
+    "prettier": "^3.9.5",
+    "turbo": "^2.10.5",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.64.0"
+  }
+}

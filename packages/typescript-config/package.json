@@ -1,0 +1,11 @@
+{
+  "name": "@repova/typescript-config",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Shared strict TypeScript configuration for Repova.",
+  "license": "MIT",
+  "author": "Rafi Zadanly",
+  "exports": {
+    "./base": "./base.json"
+  }
+}

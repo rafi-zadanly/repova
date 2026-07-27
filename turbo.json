@@ -1,0 +1,49 @@
+{
+  "$schema": "https://turbo.build/schema.json",
+  "tasks": {
+    "dev": {
+      "dependsOn": ["^build"],
+      "env": [
+        "NODE_ENV",
+        "API_HOST",
+        "API_PORT",
+        "WEB_ORIGIN",
+        "DATABASE_URL",
+        "NEXT_PUBLIC_API_URL"
+      ],
+      "cache": false,
+      "persistent": true
+    },
+    "build": {
+      "dependsOn": ["^build"],
+      "env": ["DATABASE_URL", "NEXT_PUBLIC_API_URL"],
+      "outputs": [
+        ".next/**",
+        "!.next/cache/**",
+        "dist/**",
+        "generated/prisma/**"
+      ]
+    },
+    "lint": {
+      "dependsOn": ["^lint"]
+    },
+    "typecheck": {
+      "dependsOn": ["^build", "^typecheck"]
+    },
+    "@repova/database#typecheck": {
+      "dependsOn": ["@repova/database#build"]
+    },
+    "test": {
+      "dependsOn": ["^build"],
+      "env": [
+        "NODE_ENV",
+        "DATABASE_URL",
+        "TEST_DATABASE_URL",
+        "DATABASE_INTEGRATION"
+      ]
+    },
+    "clean": {
+      "cache": false
+    }
+  }
+}

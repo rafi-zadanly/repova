@@ -1,0 +1,12 @@
+{
+  "name": "@repova/prettier-config",
+  "private": true,
+  "type": "module",
+  "version": "0.1.0",
+  "description": "Shared Prettier configuration for Repova.",
+  "license": "MIT",
+  "author": "Rafi Zadanly",
+  "exports": {
+    ".": "./index.mjs"
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "name": "@repova/database",
+  "private": true,
+  "type": "module",
+  "version": "0.1.0",
+  "description": "Prisma schema, migrations, clients, and database utilities for Repova.",
+  "license": "MIT",
+  "author": "Rafi Zadanly",
+  "scripts": {
+    "build": "prisma generate && tsc -p tsconfig.json",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test test/**/*.test.ts",
+    "test:integration": "DATABASE_URL=${TEST_DATABASE_URL:-$DATABASE_URL} prisma migrate deploy && DATABASE_INTEGRATION=1 tsx --test test/**/*.integration.test.ts",
+    "clean": "rm -rf dist generated/prisma",
+    "prisma:generate": "prisma generate",
+    "prisma:migrate:create": "prisma migrate dev --create-only --name",
+    "prisma:migrate": "prisma migrate dev",
+    "prisma:deploy": "prisma migrate deploy",
+    "prisma:reset": "prisma migrate reset --force",
+    "prisma:seed": "tsx prisma/seed.ts",
+    "prisma:status": "prisma migrate status",
+    "prisma:studio": "prisma studio"
+  },
+  "prisma": {
+    "seed": "tsx prisma/seed.ts"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/src/index.d.ts",
+      "import": "./dist/src/index.js"
+    }
+  },
+  "main": "./dist/src/index.js",
+  "types": "./dist/src/index.d.ts",
+  "dependencies": {
+    "@prisma/adapter-pg": "7.8.0",
+    "@prisma/client": "7.8.0",
+    "pg": "^8.16.3"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.43",
+    "@types/pg": "^8.15.6",
+    "dotenv": "^17.4.2",
+    "prisma": "7.8.0",
+    "tsx": "^4.20.6",
+    "typescript": "^5.9.3"
+  }
+}

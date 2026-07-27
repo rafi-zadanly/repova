@@ -1,0 +1,16 @@
+{
+  "name": "@repova/eslint-config",
+  "private": true,
+  "type": "module",
+  "version": "0.1.0",
+  "description": "Shared ESLint configuration for Repova.",
+  "license": "MIT",
+  "author": "Rafi Zadanly",
+  "exports": {
+    ".": "./index.mjs"
+  },
+  "peerDependencies": {
+    "eslint": "^9.0.0",
+    "typescript-eslint": "^8.0.0"
+  }
+}
